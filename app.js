@@ -71,6 +71,6 @@
 
   /* 보이면 나타남 */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
-  const start = () => requestAnimationFrame(() => { all(".r,.w,.see").forEach(e => io.observe(e)); });
+  const start = () => requestAnimationFrame(() => { all(".r,.see").forEach(e => io.observe(e)); });
   Promise.race([Promise.all([document.fonts.load("80px Corinthia").catch(() => 0), $("first").decode().catch(() => 0)]), new Promise(r => setTimeout(r, 2500))]).then(() => INTRO.done).then(start);
 })();
