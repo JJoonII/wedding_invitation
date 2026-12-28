@@ -74,6 +74,10 @@ h1,h2,h3,b{font-weight:400}section{position:relative}.clip{overflow-x:clip}
 /* 7. 마지막 */
 .end{text-align:center;padding:0 0 calc(90*var(--u))}.end h2{margin-top:calc(-46*var(--u));font-size:calc(86*var(--u));position:relative}.end p{margin:calc(14*var(--u)) 0 calc(34*var(--u))}.end .btn{width:calc(210*var(--u));margin:0 auto}
 
+/* 배경 음악 단추 */
+.bgm{position:fixed;z-index:10;top:calc(10px + env(safe-area-inset-top));right:calc(50% - min(50vw,215px) + 10px);height:44px;min-width:44px;padding:0 10px;border-radius:22px;display:flex;align-items:center;background:#f6f6f5d9;color:var(--ink);box-shadow:0 0 0 1px #2323231a}
+.bgm svg{width:24px;height:24px}.bgm span{display:none;font-size:15px;font-weight:400;line-height:1;padding:0 6px 0 4px}.bgm.ask span{display:block}.bgm .y,.bgm.on .x{display:none}.bgm.on .y{display:block}
+
 /* 크게 보기, 알림 */
 .viewer{position:fixed;inset:0;z-index:20;background:#fbfbfa;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.viewer.on{opacity:1;visibility:visible}
 .reel{position:absolute;inset:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}

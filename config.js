@@ -5,6 +5,9 @@ window.INVITE = {
   // 처음에 나오는 인트로 (끄려면 false)
   intro: true,
 
+  // 배경 음악 (끄려면 "")
+  music: "audio/bgm.mp3",
+
   // 첫 사진 아래 문구 (\n 은 줄바꿈)
   say: "서로의 온기가 고마운 계절에\n결혼합니다.",
 
