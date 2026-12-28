@@ -32,7 +32,7 @@ h1,h2,h3,b{font-weight:400}section{position:relative}.clip{overflow-x:clip}
 .hello{padding:calc(77*var(--u)) calc(30*var(--u)) calc(84*var(--u));text-align:center;font-family:var(--serif);font-size:calc(16.5*var(--u));line-height:2.05}.hello p+p{margin-top:calc(26*var(--u))}
 .two,.who{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--u));padding:0 calc(20*var(--u))}.two .ph{aspect-ratio:2/3}
 .who{padding-top:calc(16*var(--u));line-height:1.75;font-size:calc(14*var(--u));color:var(--sub)}.who b{display:block;font-size:calc(17.5*var(--u));color:var(--ink);margin-bottom:calc(2*var(--u))}
-.late{display:inline-block;width:.95em;height:.95em;margin-right:.16em;vertical-align:-.1em}
+.late{display:inline-block;width:auto;height:1.5em;margin:-.3em .12em -.3em 0;vertical-align:-.32em}
 
 /* 3. 날짜 */
 .day{text-align:center;padding:calc(120*var(--u)) calc(36*var(--u)) calc(20*var(--u));font-family:var(--serif)}
