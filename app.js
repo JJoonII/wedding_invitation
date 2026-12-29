@@ -48,7 +48,7 @@
   /* 달려가 안기는 장면: 스크롤하면 사진이 화면을 채우고, 달려가 안기고, 흐려지며 사라지면 갤러리가 올라온다 */
   const walk = $("walk"), stage = $("stage"), film = $("film"), run = $("run"), gap = $("gap"), N = 5, RW = 900, RH = 1726;   // 장면 수, 장면 크기
   const span = (v, a, b) => { const x = Math.min(1, Math.max(0, (v - a) / (b - a))); return x * x * (3 - 2 * x); };
-  if (calm) { stage.remove(); gap.remove(); } else {
+  {
     let F = [], mist, shown = -1, cur = null, busy = false;
     const load = () => { run.innerHTML = Array.from({ length: N }, (_, i) => `<img decoding="async" src="img/run/${i}.webp" alt="">`).join("") + '<img class="mist" src="img/run/mist.webp" alt="">'; F = [...run.children]; mist = F.pop(); F.forEach(e => e.onload = ask); ask(); };
     const tick = () => {
@@ -58,7 +58,7 @@
       const p = cur / len, g = span(p, 0, .28), out = span(cur - len, -H * .1, H * .42);
       film.style.visibility = out >= 1 ? "hidden" : ""; if (out >= 1) return;
       film.style.opacity = 1 - out; if (mist) mist.style.opacity = Math.max(.004, span(cur - len, -H * .2, H * .12));   // 먼저 부옇게 흐려지고, 이어서 사라진다
-      const s = Math.max(W / RW, H / RH), iw = RW * s, ih = RH * s, z = 1.09 - .09 * g;
+      const s = Math.max(W / RW, H / RH), iw = RW * s, ih = RH * s, z = calm ? 1 : 1.09 - .09 * g;   // "동작 줄이기"에서는 커지고 작아지는 움직임만 뺀다
       film.style.clipPath = g >= 1 ? "none" : `inset(${15 * (1 - g)}% ${19 * (1 - g)}% ${18 * (1 - g)}%)`;
       run.style.width = iw + "px"; run.style.height = ih + "px"; run.style.transform = `translate(${((W - iw) * .66 - iw * .5 * (z - 1)).toFixed(2)}px,${((H - ih) * .6 - ih * .62 * (z - 1)).toFixed(2)}px) scale(${z.toFixed(5)})`;
       let f = Math.min(N - 1, Math.max(0, Math.floor((p - .3) / .105))); while (f > 0 && F.length && !F[f].naturalWidth) f--;   // 아직 안 받은 장면은 바로 앞 장면으로

@@ -15,7 +15,7 @@ h1,h2,h3,b{font-weight:400}section{position:relative}.clip{overflow-x:clip}
 .ph{overflow:hidden;position:relative}.ph img{height:100%;object-fit:cover}
 
 /* 0. 인트로 */
-#intro{position:fixed;inset:0;z-index:40;background:#0d1712;overflow:hidden;touch-action:none;transition:opacity 1s ease}#intro.bye{opacity:0;pointer-events:none}.playing{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:40;background:#0d1712;overflow:hidden;touch-action:none;transition:opacity .8s ease}#intro.bye{opacity:0;pointer-events:none}.playing{overflow:hidden}
 .sc,#intro canvas{position:absolute}#intro canvas{inset:0;width:100%;height:100%}
 #intro img{position:absolute;height:auto;opacity:.004;will-change:opacity}
 .sc{left:50%;top:50%;right:auto;bottom:auto;width:max(100%,calc(100vh*900/1506));height:auto;aspect-ratio:900/1506;translate:-50% -50%;transform-origin:47% 60%}.sc img:first-child{inset:0;width:100%}.sc i{position:absolute;inset:0;background:linear-gradient(#0a1610a6,#0a161070 24%,#0a161000 39%)}
@@ -87,4 +87,5 @@ h1,h2,h3,b{font-weight:400}section{position:relative}.clip{overflow-x:clip}
 .viewer p{position:absolute;bottom:14px;left:80px;right:80px;text-align:center;font-family:var(--serif);line-height:60px;font-size:16px;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,12px);background:#232323ee;color:#fff;padding:11px 20px;border-radius:6px;font-size:15px;line-height:1.55;text-align:center;opacity:0;transition:.35s;pointer-events:none;width:max-content;max-width:86vw}#toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.r{opacity:1!important;transform:none!important}}
+/* 휴대폰의 "동작 줄이기": 글이 올라오는 움직임만 빼고, 서서히 나타나는 것은 그대로 둔다 */
+@media(prefers-reduced-motion:reduce){.r{transform:none}}
