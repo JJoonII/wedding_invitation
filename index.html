@@ -19,7 +19,7 @@
 <!-- 한글 글꼴은 화면을 막지 않고 뒤에서 받습니다 -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;400&family=Gowun+Batang&display=swap">
 <link rel="preload" as="image" href="img/intro/b0.webp" fetchpriority="high"><link rel="preload" as="image" href="img/intro/b1.webp">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <!-- 인트로 -->
@@ -54,7 +54,8 @@
 
   <!-- 4. 사진: 달려가 안기는 장면이 흐려지며 사라지면 갤러리가 이어진다 -->
   <section class="walk" id="walk">
-    <div class="stage" id="stage" aria-hidden="true"><div class="film" id="film"><div id="run"></div></div></div>
+    <!-- 안내 글은 같은 자리에 두 겹: 종이 위에서는 회색, 사진이 커져서 덮으면 사진 위의 흰 글씨가 보인다 -->
+    <div class="stage" id="stage" aria-hidden="true"><div class="cue"><p>화면을 아래로 내려 주세요<i></i></p></div><div class="film" id="film"><div id="run"></div><div class="cue"><p>화면을 아래로 내려 주세요<i></i></p></div></div></div>
     <div class="gap" id="gap"></div>
     <div class="album">
     <h2 class="pen">Gallery</h2>
@@ -105,6 +106,6 @@
 </main>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><div class="reel" id="reel"></div><button class="x" aria-label="닫기"></button><button class="p" aria-label="이전 사진"></button><button class="n" aria-label="다음 사진"></button><p id="num"></p></div>
 <div id="toast" role="status"></div>
-<script src="config.js?v=3"></script><script src="music.js?v=1"></script><script src="pen.js?v=1"></script><script src="intro.js?v=2"></script><script src="app.js?v=3"></script>
+<script src="config.js?v=3"></script><script src="music.js?v=1"></script><script src="pen.js?v=1"></script><script src="intro.js?v=2"></script><script src="app.js?v=4"></script>
 </body>
 </html>

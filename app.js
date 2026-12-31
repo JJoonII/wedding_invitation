@@ -46,7 +46,7 @@
   addEventListener("keydown", e => { if (!V.classList.contains("on")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); } if (e.key === "Tab") { const b = all("button", V), i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } });
 
   /* 달려가 안기는 장면: 스크롤하면 사진이 화면을 채우고, 달려가 안기고, 흐려지며 사라지면 갤러리가 올라온다 */
-  const walk = $("walk"), stage = $("stage"), film = $("film"), run = $("run"), gap = $("gap"), N = 5, RW = 900, RH = 1726;   // 장면 수, 장면 크기
+  const walk = $("walk"), stage = $("stage"), film = $("film"), run = $("run"), gap = $("gap"), cues = all(".cue", stage), N = 5, RW = 900, RH = 1726;   // 장면 수, 장면 크기
   const span = (v, a, b) => { const x = Math.min(1, Math.max(0, (v - a) / (b - a))); return x * x * (3 - 2 * x); };
   {
     let F = [], mist, shown = -1, cur = null, busy = false;
@@ -56,6 +56,7 @@
       const W = stage.offsetWidth, H = stage.offsetHeight, len = gap.offsetHeight - H, goal = -at;
       cur = cur === null || Math.abs(goal - cur) > H * 1.5 ? goal : cur + (goal - cur) * .24; if (Math.abs(goal - cur) > .5) ask(); else cur = goal;
       const p = cur / len, g = span(p, 0, .28), out = span(cur - len, -H * .1, H * .42);
+      const cue = 1 - span(p, .42, .54); cues.forEach(e => e.style.opacity = cue);   // 안내 글은 달리기 시작하면 사라진다
       film.style.visibility = out >= 1 ? "hidden" : ""; if (out >= 1) return;
       film.style.opacity = 1 - out; if (mist) mist.style.opacity = Math.max(.004, span(cur - len, -H * .2, H * .12));   // 먼저 부옇게 흐려지고, 이어서 사라진다
       const s = Math.max(W / RW, H / RH), iw = RW * s, ih = RH * s, z = calm ? 1 : 1.09 - .09 * g;   // "동작 줄이기"에서는 커지고 작아지는 움직임만 뺀다

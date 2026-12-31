@@ -49,6 +49,11 @@ h1,h2,h3,b{font-weight:400}section{position:relative}.clip{overflow-x:clip}
 .film{position:absolute;inset:0;background:#22392c;clip-path:inset(15% 19% 18%)}#run{position:absolute;left:0;top:0;transform-origin:0 0}
 #run img{position:absolute;inset:0;height:100%;opacity:.004;transition:opacity .16s linear}#run img.on{opacity:1}#run .mist{transition:none}
 .gap{height:310vh;height:310svh}
+/* 아래로 내려 달라는 안내 */
+.cue{position:absolute;inset:0;text-align:center;font-family:var(--serif);font-size:calc(15*var(--u));line-height:1.6;color:var(--sub)}.cue p{position:absolute;left:0;right:0;top:calc(82% + 14*var(--u))}
+.cue i{display:block;width:calc(12*var(--u));height:calc(12*var(--u));margin:calc(3*var(--u)) auto 0;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);animation:nudge 1.7s ease-in-out infinite}
+.film .cue{color:#fff;background:linear-gradient(#0d171200 58%,#0d1712ad 82%,#0d1712c2);text-shadow:0 0 calc(10*var(--u)) #0d1712b3}
+@keyframes nudge{50%{transform:translateY(calc(7*var(--u))) rotate(45deg)}}
 .album{text-align:center;padding-bottom:calc(60*var(--u))}.album>p{font-family:var(--serif);color:var(--sub);font-size:calc(15*var(--u));margin:calc(10*var(--u)) 0 calc(28*var(--u))}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid button{aspect-ratio:1;overflow:hidden;background:#e4e4e1}.grid [hidden]{display:none}.grid img{height:100%;object-fit:cover}
 .more{padding:calc(24*var(--u)) calc(40*var(--u));font-family:var(--serif);font-size:calc(16*var(--u));line-height:1.6}.more i{display:block;width:calc(13*var(--u));height:calc(13*var(--u));margin:0 auto calc(10*var(--u));border:solid var(--wine);border-width:0 1.3px 1.3px 0;transform:rotate(45deg)}.more[aria-expanded=true] i{transform:translateY(50%) rotate(225deg)}
@@ -88,4 +93,4 @@ h1,h2,h3,b{font-weight:400}section{position:relative}.clip{overflow-x:clip}
 #toast{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,12px);background:#232323ee;color:#fff;padding:11px 20px;border-radius:6px;font-size:15px;line-height:1.55;text-align:center;opacity:0;transition:.35s;pointer-events:none;width:max-content;max-width:86vw}#toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 /* 휴대폰의 "동작 줄이기": 글이 올라오는 움직임만 빼고, 서서히 나타나는 것은 그대로 둔다 */
-@media(prefers-reduced-motion:reduce){.r{transform:none}}
+@media(prefers-reduced-motion:reduce){.r{transform:none}.cue i{animation:none}}
